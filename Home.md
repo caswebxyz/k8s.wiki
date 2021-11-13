@@ -40,3 +40,26 @@ Wait until each pod has the STATUS of Running.
 ### kubectl run -n bravo bravoutils --image=srinivaskch/utils -l ns=bravo
 ### kubectl run -n charlie charlieutils --image=srinivaskch/utils --labels ns=charlie
 ![](https://github.com/caswebxyz/k8s/blob/main/3.jpg)
+
+
+## Test connection b/w pods
+## Get pods ip by using command - kubectl get pods -A -o wide
+
+Connect to alphautils  and ping to bravoutils & charlieutils 
+
+Connect to bravoutils and ping to alphautils  & charlieutils 
+
+Connect to charlieutils and ping to alphautils  & bravoutils 
+
+Apply network policy :  to say no pods will be able to reach alphautils ( note above -1 ns=alpha ..... label as ns=alpha)
+
+kind: NetworkPolicy
+apiVersion: networking.k8s.io/v1
+metadata:
+  name: alpha-deny-all
+  namespace: alpha
+spec:
+  podSelector:
+    matchLabels:
+      ns: alpha
+  ingress: []
