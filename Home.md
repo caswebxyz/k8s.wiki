@@ -25,7 +25,13 @@ Wait until each pod has the STATUS of Running.
 
 ### root@ip-10-50-0-101 :~# kubectl get nodes -o wide
 
+
+### Scenario 1: create 3 namespaces & pods in those names and establish connection b/w all the 3 utils pods.
+## 1. Block Traffic from  2 & 3 pods to pod 1.. should be able to ping from pod 1 to pod2 ,3 but cannot establish ping from 2,3 to pod 1
+## 2. Block traffic b/w all the 3 pods so that pod to pod communication cannot be established.
+
 ## Create 3 Namespaces and its corresponding pods ( utilspod )
+
 
 ## Creating Namespaces 
 ### kubectl create ns alpha
@@ -50,7 +56,7 @@ Connect to bravoutils and ping to alphautils  & charlieutils ==> kubectl exec -i
 Connect to charlieutils and ping to alphautils  & bravoutils ==> kubectl exec -it -n charlie charlieutils -- bash  
 ![](https://github.com/caswebxyz/k8s/blob/main/6.jpg)
 
-Above screen shot say - we are able to ping to Alpha from bravo and Charlie
+Above screen shot shows- Able to ping to Alpha from bravo and Charlie
 
 Apply network policy :  to say no pods will be able to reach alphautils ( note above -1 ns=alpha ..... label as ns=alpha)
 
@@ -106,4 +112,6 @@ spec:
   ingress: []
 
 
+![](https://github.com/caswebxyz/k8s/blob/main/9.jpg)
 
+Above screenshot clearly says - Traffic is blocked between all the pods. 
