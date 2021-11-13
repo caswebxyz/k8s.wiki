@@ -32,4 +32,4 @@ Wait until each pod has the STATUS of Running.
 ### kubectl create ns bravo
 ### kubectl create ns charlie
 
-
+![](https://github.com/caswebxyz/k8s/blob/main/2.jpg)
