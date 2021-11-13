@@ -36,7 +36,7 @@ Wait until each pod has the STATUS of Running.
 
 ### Create 3 Utils pods for each Namespace
 
-kubectl run -n alpha alphautils --image=srinivaskch/utils -l ns=alpha
-kubectl run -n bravo bravoutils --image=srinivaskch/utils -l ns=bravo
-kubectl run -n charlie charlieutils --image=srinivaskch/utils --labels ns=charlie
-
+### kubectl run -n alpha alphautils --image=srinivaskch/utils -l ns=alpha
+### kubectl run -n bravo bravoutils --image=srinivaskch/utils -l ns=bravo
+### kubectl run -n charlie charlieutils --image=srinivaskch/utils --labels ns=charlie
+![](https://github.com/caswebxyz/k8s/blob/main/3.jpg)
