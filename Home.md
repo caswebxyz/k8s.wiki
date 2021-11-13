@@ -26,12 +26,11 @@ Wait until each pod has the STATUS of Running.
 ### root@ip-10-50-0-101 :~# kubectl get nodes -o wide
 
 
-### Scenario 1: create 3 namespaces & pods in those names and establish connection b/w all the 3 utils pods.
-## 1. Block Traffic from  2 & 3 pods to pod 1.. should be able to ping from pod 1 to pod2 ,3 but cannot establish ping from 2,3 to pod 1
-## 2. Block traffic b/w all the 3 pods so that pod to pod communication cannot be established.
+## Scenario 1: create 3 namespaces & pods in those names and establish connection b/w all the 3 utils pods.
+### 1. Block Traffic from  2 & 3 pods to pod 1.. should be able to ping from pod 1 to pod2 ,3 but cannot establish ping from 2,3 to pod 1
+### 2. Block traffic b/w all the 3 pods so that pod to pod communication cannot be established.
 
 ## Create 3 Namespaces and its corresponding pods ( utilspod )
-
 
 ## Creating Namespaces 
 ### kubectl create ns alpha
