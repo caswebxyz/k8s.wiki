@@ -14,12 +14,15 @@ Note: Above Message says process set to casweb.xyz cluster, means all the pods o
 
 Install Calico - Network policy
 Install Calico
-1.	Install the Tigera Calico operator and custom resource definitions.
-kubectl create -f https://docs.projectcalico.org/manifests/tigera-operator.yaml
-2.	Install Calico by creating the necessary custom resource. For more information on configuration options available in this manifest, see the installation reference.
-kubectl create -f https://docs.projectcalico.org/manifests/custom-resources.yaml
+Install the Tigera Calico operator and custom resource definitions.
+## kubectl create -f https://docs.projectcalico.org/manifests/tigera-operator.yaml
+Install Calico by creating the necessary custom resource. For more information on configuration options available in this manifest, see the installation reference.
+## kubectl create -f https://docs.projectcalico.org/manifests/custom-resources.yaml
 Note: Before creating this manifest, read its contents and make sure its settings are correct for your environment. For example, you may need to change the default IP pool CIDR to match your pod network CIDR.
 3.	Confirm that all of the pods are running with the following command.
-watch kubectl get pods -n calico-system
+### watch kubectl get pods -n calico-system
 Wait until each pod has the STATUS of Running.
+
+root@ip-10-50-0-101### :~# kubectl get nodes -o wide
+
 
