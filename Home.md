@@ -25,4 +25,11 @@ Wait until each pod has the STATUS of Running.
 
 ### root@ip-10-50-0-101 :~# kubectl get nodes -o wide
 
+## Create 3 Namespaces and its corresponding pods ( utilspod )
+
+## Creating Namespaces 
+### kubectl create ns alpha
+### kubectl create ns bravo
+### kubectl create ns charlie
+
 
