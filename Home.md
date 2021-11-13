@@ -2,9 +2,9 @@ Welcome to the k8s wiki!
 
 Create a KOPS Cluster ( prerequisites install kops and kubectl tools )
 
-# root@ip-10-50-0-101:~# kops create cluster --name=casweb.xyz --state=s3://casweb.xyz --zones=us-east-1a,us-east-1b,us-east-1c  --node-count=2 --node-size=t2.micro --master-size=t2.small --master-volume-size 20 --node-volume-size 10 --dns-zone=casweb.xyz --yes
+###  root@ip-10-50-0-101:~# kops create cluster --name=casweb.xyz --state=s3://casweb.xyz --zones=us-east-1a,us-east-1b,us-east-1c  --node-count=2 --node-size=t2.micro --master-size=t2.small --master-volume-size 20 --node-volume-size 10 --dns-zone=casweb.xyz --yes
 
-# root@ip-10-50-0-101:~# kops validate cluster
+###  root@ip-10-50-0-101:~# kops validate cluster
 
 ![ValidateCluster](https://github.com/caswebxyz/k8s/blob/main/1.jpg)
 
@@ -15,14 +15,14 @@ Note: Above Message says process set to casweb.xyz cluster, means all the pods o
 Install Calico - Network policy
 Install Calico
 Install the Tigera Calico operator and custom resource definitions.
-## kubectl create -f https://docs.projectcalico.org/manifests/tigera-operator.yaml
+### kubectl create -f https://docs.projectcalico.org/manifests/tigera-operator.yaml
 Install Calico by creating the necessary custom resource. For more information on configuration options available in this manifest, see the installation reference.
-## kubectl create -f https://docs.projectcalico.org/manifests/custom-resources.yaml
+### kubectl create -f https://docs.projectcalico.org/manifests/custom-resources.yaml
 Note: Before creating this manifest, read its contents and make sure its settings are correct for your environment. For example, you may need to change the default IP pool CIDR to match your pod network CIDR.
 3.	Confirm that all of the pods are running with the following command.
 ### watch kubectl get pods -n calico-system
 Wait until each pod has the STATUS of Running.
 
-root@ip-10-50-0-101### :~# kubectl get nodes -o wide
+### root@ip-10-50-0-101 :~# kubectl get nodes -o wide
 
 
