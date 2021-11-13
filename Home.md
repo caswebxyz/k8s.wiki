@@ -45,9 +45,9 @@ Wait until each pod has the STATUS of Running.
 ## Test connection b/w pods
 ## Get pods ip by using command - kubectl get pods -A -o wide
 ![](https://github.com/caswebxyz/k8s/blob/main/4.jpg)
-Connect to alphautils  and ping to bravoutils & charlieutils 
-Connect to bravoutils and ping to alphautils  & charlieutils 
-Connect to charlieutils and ping to alphautils  & bravoutils 
+Connect to alphautils  and ping to bravoutils & charlieutils ==> kubectl exec -it -n alpha alphautils -- bash  
+Connect to bravoutils and ping to alphautils  & charlieutils ==> kubectl exec -it -n bravo bravoutils -- bash  
+Connect to charlieutils and ping to alphautils  & bravoutils ==> kubectl exec -it -n charlie charlieutils -- bash  
 ![](https://github.com/caswebxyz/k8s/blob/main/6.jpg)
 
 Above screen shot say - we are able to ping to Alpha from bravo and Charlie
@@ -64,3 +64,6 @@ spec:
     matchLabels:
       ns: alpha
   ingress: []
+
+![](https://github.com/caswebxyz/k8s/blob/main/8.jpg)
+
