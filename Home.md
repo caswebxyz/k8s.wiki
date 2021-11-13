@@ -44,7 +44,7 @@ Wait until each pod has the STATUS of Running.
 
 ## Test connection b/w pods
 ## Get pods ip by using command - kubectl get pods -A -o wide
-
+![](https://github.com/caswebxyz/k8s/blob/main/4.jpg)
 Connect to alphautils  and ping to bravoutils & charlieutils 
 
 Connect to bravoutils and ping to alphautils  & charlieutils 
