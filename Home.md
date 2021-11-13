@@ -9,3 +9,5 @@ Create a KOPS Cluster ( prerequisites install kops and kubectl tools )
 ![ValidateCluster](https://github.com/caswebxyz/k8s/blob/main/1.jpg)
 
 Using cluster from kubectl context: casweb.xyz
+
+Note: Above Message says process set to casweb.xyz cluster, means all the pods or objects will be created in this cluster.
