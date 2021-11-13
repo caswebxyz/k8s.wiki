@@ -114,3 +114,130 @@ spec:
 ![](https://github.com/caswebxyz/k8s/blob/main/9.jpg)
 
 Above screenshot clearly says - Traffic is blocked between all the pods. 
+
+## Scenario 2
+### Create 3 deployments and 3 services
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: alphanginx01
+  name: alphanginx01
+  namespace: alpha
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: alphanginx01
+  template:
+    metadata:
+      labels:
+        app: alphanginx01
+    spec:
+      containers:
+      - image: nginx:latest
+        name: rollingupdate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: alphanginx01
+  name: alphanginx01
+  namespace: alpha
+spec:
+  ports:
+  - port: 8000
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: alphanginx01
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: bravonginx01
+  name: bravonginx01
+  namespace: bravo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: bravonginx01
+  template:
+    metadata:
+      labels:
+        app: bravonginx01
+    spec:
+      containers:
+      - image: nginx:latest
+        name: rollingupdate
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: bravonginx01
+  name: bravonginx01
+  namespace: bravo
+spec:
+  ports:
+  - port: 8000
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: bravonginx01
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: charlienginx01
+  name: charlienginx01
+  namespace: charlie
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: charlienginx01
+  template:
+    metadata:
+      labels:
+        app: charlienginx01
+    spec:
+      containers:
+      - image: nginx:latest
+        name: rollingupdate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: charlienginx01
+  name: charlienginx01
+  namespace: charlie
+spec:
+  ports:
+  - port: 8000
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: charlienginx01
+
+### kubectl get svc -A
+
+![](https://github.com/caswebxyz/k8s/blob/main/10.jpg)
+
+root@alphautils:/# curl http://alphanginx01.alpha.svc.cluster.local:8000
+![](https://github.com/caswebxyz/k8s/blob/main/11.jpg)
+
+try this command from Bravo utils - root@bravoutils:/# curl http://charlienginx01.charlie.svc.cluster.local:8000
+
+try this command from Charlie utils - curl http://bravonginx01.bravo.svc.cluster.local:8000
+![](https://github.com/caswebxyz/k8s/blob/main/12.jpg)
+Connection will be in place 
