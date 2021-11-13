@@ -46,10 +46,11 @@ Wait until each pod has the STATUS of Running.
 ## Get pods ip by using command - kubectl get pods -A -o wide
 ![](https://github.com/caswebxyz/k8s/blob/main/4.jpg)
 Connect to alphautils  and ping to bravoutils & charlieutils 
-
 Connect to bravoutils and ping to alphautils  & charlieutils 
-
 Connect to charlieutils and ping to alphautils  & bravoutils 
+![](https://github.com/caswebxyz/k8s/blob/main/6.jpg)
+
+Above screen shot say - we are able to ping to Alpha from bravo and Charlie
 
 Apply network policy :  to say no pods will be able to reach alphautils ( note above -1 ns=alpha ..... label as ns=alpha)
 
