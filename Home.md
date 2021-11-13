@@ -7,4 +7,4 @@ Create a KOPS Cluster ( prerequisites install kops and kubectl tools )
 # root@ip-10-50-0-101:~# kops validate cluster
 Using cluster from kubectl context: casweb.xyz
 
-https://github.com/caswebxyz/k8s/blob/main/1.jpg![](https://github.com/caswebxyz/k8s/blob/main/1.jpg)
+![ValidateCluster](https://github.com/caswebxyz/k8s/blob/main/1.jpg)
