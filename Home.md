@@ -32,6 +32,7 @@ Wait until each pod has the STATUS of Running.
 
 ## Create 3 Namespaces and its corresponding pods ( utilspod )
 
+
 ## Creating Namespaces 
 ### kubectl create ns alpha
 ### kubectl create ns bravo
@@ -46,7 +47,7 @@ Wait until each pod has the STATUS of Running.
 ### kubectl run -n charlie charlieutils --image=srinivaskch/utils --labels ns=charlie
 ![](https://github.com/caswebxyz/k8s/blob/main/3.jpg)
 
-
+![](https://github.com/caswebxyz/k8s/blob/main/1.deploy_ns.yml)
 ## Test connection b/w pods
 ## Get pods ip by using command - kubectl get pods -A -o wide
 ![](https://github.com/caswebxyz/k8s/blob/main/4.jpg)
