@@ -27,12 +27,12 @@ kubectl create -f https://docs.projectcalico.org/manifests/custom-resources.yaml
 Note: Before creating this manifest, read its contents and make sure its settings are correct for your environment. For example, you may need to change the default IP pool CIDR to match your pod network CIDR.
 3.	Confirm that all of the pods are running with the following command.
 ```
-### watch kubectl get pods -n calico-system
+watch kubectl get pods -n calico-system
 ```
 Wait until each pod has the STATUS of Running.
 
 ```
-### root@ip-10-50-0-101 :~# kubectl get nodes -o wide
+kubectl get nodes -o wide
 ```
 
 ## Scenario 1: create 3 namespaces & pods in those names and establish connection b/w all the 3 utils pods.
@@ -42,17 +42,18 @@ Wait until each pod has the STATUS of Running.
 ## Create 3 Namespaces and its corresponding pods ( utilspod )
 ## Creating Namespaces 
 ```
-### kubectl create ns alpha
-### kubectl create ns bravo
-### kubectl create ns charlie
+kubectl create ns alpha
+kubectl create ns bravo
+kubectl create ns charlie
 ```
 ![](https://github.com/caswebxyz/k8s/blob/main/2.jpg)
 
 ### Create 3 Utils pods for each Namespace
+
 ```
-### kubectl run -n alpha alphautils --image=srinivaskch/utils -l ns=alpha
-### kubectl run -n bravo bravoutils --image=srinivaskch/utils -l ns=bravo
-### kubectl run -n charlie charlieutils --image=srinivaskch/utils --labels ns=charlie
+kubectl run -n alpha alphautils --image=srinivaskch/utils -l ns=alpha
+kubectl run -n bravo bravoutils --image=srinivaskch/utils -l ns=bravo
+kubectl run -n charlie charlieutils --image=srinivaskch/utils --labels ns=charlie
 ```
 ![](https://github.com/caswebxyz/k8s/blob/main/3.jpg)
 
@@ -60,11 +61,16 @@ Wait until each pod has the STATUS of Running.
 ## Test connection b/w pods
 ## Get pods ip by using command - kubectl get pods -A -o wide
 ![](https://github.com/caswebxyz/k8s/blob/main/4.jpg)
-```
-Connect to alphautils  and ping to bravoutils & charlieutils ==> kubectl exec -it -n alpha alphautils -- bash  
-Connect to bravoutils and ping to alphautils  & charlieutils ==> kubectl exec -it -n bravo bravoutils -- bash  
-Connect to charlieutils and ping to alphautils  & bravoutils ==> kubectl exec -it -n charlie charlieutils -- bash  
-```
+
+Connect to alphautils  and ping to bravoutils & charlieutils
+```kubectl exec -it -n alpha alphautils -- bash```  
+
+Connect to bravoutils and ping to alphautils  & charlieutils
+```kubectl exec -it -n bravo bravoutils -- bash ```
+
+Connect to charlieutils and ping to alphautils  & bravoutils 
+ ```kubectl exec -it -n charlie charlieutils -- bash  ```
+
 ![](https://github.com/caswebxyz/k8s/blob/main/6.jpg)
 
 Above screen shot shows- Able to ping to Alpha from bravo and Charlie
