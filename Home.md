@@ -138,7 +138,12 @@ spec:
 ![](https://github.com/caswebxyz/k8s/blob/main/9.jpg)
 
 Above screenshot clearly says - Traffic is blocked between all the pods. 
+![](https://github.com/caswebxyz/k8s/blob/main/13.jpg)
 
+verify all the pods labels by using below command 
+```
+kubectl get pods --show-labels -A
+```
 ## Scenario 2
 ### Create 3 deployments and 3 services
 
