@@ -692,4 +692,9 @@ telnet mysql.default.svc.cluster.local 3306
 ```
 ![](https://github.com/caswebxyz/k8s/blob/main/15.jpg)
 Requirement - only from Alpha and Bravo - should be able to connect to database.. Not from Charlie
+```
+kubectl label ns alpha nsp=alpha
+kubectl label ns bravo nsp=bravo
+kubectl label ns charlie nsp=charlie
+```
 
