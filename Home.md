@@ -347,6 +347,10 @@ spec:
 
 Scenario 3: Create mysql db and connect only from few pods
 
+```
+kubectl create ns mysqldb
+```
+
 ```yaml
 apiVersion: v1
 kind: Service
@@ -392,4 +396,10 @@ spec:
       - name: mysql-persistent-storage
         emptyDir: {}
 
+```
+```
+kubectl get svc -n mysqldb
+```
+```
+kubens mysqldb
 ```
