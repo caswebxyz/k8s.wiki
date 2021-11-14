@@ -664,3 +664,32 @@ show databases;
 use myflixdb;
 show tables;
 ```
+```sql
+INSERT INTO `movies` VALUES (100,'Pirates of the Caribean 40',' Rob Marshall',2022,1);
+INSERT INTO `movies` VALUES (101,'Pirates of the Caribean 41',' Rob Marshall',2022,1);
+INSERT INTO `movies` VALUES (103,'Pirates of the Caribean 42',' Rob Marshall',2022,1);
+INSERT INTO `movies` VALUES (104,'Pirates of the Caribean 43',' Rob Marshall',2022,1);
+INSERT INTO `movies` VALUES (105,'Pirates of the Caribean 44',' Rob Marshall',2022,1);
+
+INSERT INTO `movies` VALUES (107,'Fast & Furious 30',' Rob Marshall',2018,7);
+INSERT INTO `movies` VALUES (108,'Fast & Furious 31',' Rob Marshall',2019,7);
+INSERT INTO `movies` VALUES (109,'Fast & Furious 32',' Rob Marshall',2020,7);
+INSERT INTO `movies` VALUES (110,'Fast & Furious 33',' Rob Marshall',2021,7);
+INSERT INTO `movies` VALUES (111,'Fast & Furious 34',' Rob Marshall',2022,7);
+INSERT INTO `movies` VALUES (112,'Fast & Furious 34',' Rob Marshall',2023,7);
+INSERT INTO `movies` VALUES (113,'Fast & Furious 36',' Rob Marshall',2024,7);
+commit;
+```
+![](https://github.com/caswebxyz/k8s/blob/main/14.jpg)
+
+Connect to mysqldb from utils pods
+```
+kubectl exec -it -n charlie charlieutils -- bash
+```
+
+```
+telnet mysql.default.svc.cluster.local 3306
+```
+![](https://github.com/caswebxyz/k8s/blob/main/15.jpg)
+Requirement - only from Alpha and Bravo - should be able to connect to database.. Not from Charlie
+
