@@ -139,6 +139,29 @@ spec:
 
 Above screenshot clearly says - Traffic is blocked between all the pods. 
 
+<html>
+<p font=red)
+root@ip-10-50-0-101:~# kubectl exec -it -n alpha alphautils -- bash
+root@alphautils:/# ping 192.168.173.1
+PING 192.168.173.1 (192.168.173.1) 56(84) bytes of data.
+
+^C
+--- 192.168.173.1 ping statistics ---
+7 packets transmitted, 0 received, 100% packet loss, time 6149ms
+
+root@alphautils:/# exit
+exit
+command terminated with exit code 1
+root@ip-10-50-0-101:~# kubectl exec -it -n bravo bravoutils -- bash
+root@bravoutils:/# ping 192.168.173.2
+PING 192.168.173.2 (192.168.173.2) 56(84) bytes of data.
+
+^C
+--- 192.168.173.2 ping statistics ---
+6 packets transmitted, 0 received, 100% packet loss, time 5123ms
+</P>
+</html>
+
 ## Scenario 2
 ### Create 3 deployments and 3 services
 
