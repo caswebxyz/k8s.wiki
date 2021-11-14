@@ -243,6 +243,8 @@ try this command from Charlie utils - curl http://bravonginx01.bravo.svc.cluster
 ![](https://github.com/caswebxyz/k8s/blob/main/12.jpg)
 Connection will be in place 
 #Allow Traffic Only Between UtilsPod and The Deployment.
+
+```yaml
 kind: NetworkPolicy
 apiVersion: networking.k8s.io/v1
 metadata:
