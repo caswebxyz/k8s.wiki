@@ -19,8 +19,10 @@ Install Calico
 Install the Tigera Calico operator and custom resource definitions.
 ```kops
 kubectl create -f https://docs.projectcalico.org/manifests/tigera-operator.yaml
+```
 Install Calico by creating the necessary custom resource. For more information on configuration options available in this manifest, see the installation reference.
-### kubectl create -f https://docs.projectcalico.org/manifests/custom-resources.yaml
+```
+kubectl create -f https://docs.projectcalico.org/manifests/custom-resources.yaml
 ```
 Note: Before creating this manifest, read its contents and make sure its settings are correct for your environment. For example, you may need to change the default IP pool CIDR to match your pod network CIDR.
 3.	Confirm that all of the pods are running with the following command.
