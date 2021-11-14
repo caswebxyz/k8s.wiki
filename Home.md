@@ -289,5 +289,3 @@ spec:
       - podSelector:
           matchLabels:
             ns: charlie
-==============
-![](https://github.com/caswebxyz/k8s/blob/main/1.deploy_ns.yml)
