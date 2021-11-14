@@ -356,7 +356,6 @@ apiVersion: v1
 kind: Service
 metadata:
   name: mysql
-  namespace: mysqldb
 spec:
   ports:
   - port: 3306
@@ -368,7 +367,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mysql
-  namespace: mysqldb
 spec:
   selector:
     matchLabels:
@@ -384,8 +382,9 @@ spec:
       - image: mysql:5.6
         name: mysql
         env:
+          # Use secret in real usage
         - name: MYSQL_ROOT_PASSWORD
-          value: MyMIS@123456
+          value: Mis@1234
         ports:
         - containerPort: 3306
           name: mysql
@@ -395,7 +394,6 @@ spec:
       volumes:
       - name: mysql-persistent-storage
         emptyDir: {}
-
 ```
 ```
 kubectl get svc -n mysqldb
