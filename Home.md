@@ -264,7 +264,7 @@ Connect to alphautils pod and try the below command
 ```
 kubectl exec -it -n alpha alphautils -- bash
 ```
-*Connect to alphanginx01 service and see if you are able to get response
+* Connect to alphanginx01 service and see if you are able to get response
 
 ```
 curl http://alphanginx01.alpha.svc.cluster.local:8000
@@ -275,7 +275,7 @@ try this command from Bravo utils -
 ```
 kubectl exec -it -n bravo bravoutils -- bash
 ```
-*Connect to charlienginx01 service and see if you are able to get response
+* Connect to charlienginx01 service and see if you are able to get response
 ```
 curl http://charlienginx01.charlie.svc.cluster.local:8000
 ```
