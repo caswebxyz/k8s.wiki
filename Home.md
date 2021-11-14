@@ -60,7 +60,8 @@ kubectl run -n charlie charlieutils --image=srinivaskch/utils --labels ns=charli
 
 ![](https://github.com/caswebxyz/k8s/blob/main/1.deploy_ns.yml)
 ## Test connection b/w pods
-## Get pods ip by using command - kubectl get pods -A -o wide
+## Get pods ip by using command 
+```kubectl get pods -A -o wide```
 ![](https://github.com/caswebxyz/k8s/blob/main/4.jpg)
 
 Connect to alphautils  and ping to bravoutils & charlieutils
