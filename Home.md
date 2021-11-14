@@ -343,8 +343,10 @@ spec:
       - podSelector:
           matchLabels:
             ns: charlie
+```
 
 Scenario 3: Create mysql db and connect only from few pods
+
 ```yaml
 apiVersion: v1
 kind: Service
