@@ -260,12 +260,33 @@ kubectl get svc -A
 ```
 ![](https://github.com/caswebxyz/k8s/blob/main/10.jpg)
 
-root@alphautils:/# curl http://alphanginx01.alpha.svc.cluster.local:8000
+Connect to alphautils pod and try the below command
+```
+kubectl exec -it -n alpha alphautils -- bash
+```
+*Connect to alphanginx01 service and see if you are able to get response
+
+```
+curl http://alphanginx01.alpha.svc.cluster.local:8000
+```
 ![](https://github.com/caswebxyz/k8s/blob/main/11.jpg)
 
-try this command from Bravo utils - root@bravoutils:/# curl http://charlienginx01.charlie.svc.cluster.local:8000
+try this command from Bravo utils - 
+```
+kubectl exec -it -n bravo bravoutils -- bash
+```
+*Connect to charlienginx01 service and see if you are able to get response
+```
+curl http://charlienginx01.charlie.svc.cluster.local:8000
+```
 
-try this command from Charlie utils - curl http://bravonginx01.bravo.svc.cluster.local:8000
+try this command from Charlie utils 
+```
+kubectl exec -it -n charlie charlieutils -- bash
+```
+```
+curl http://bravonginx01.bravo.svc.cluster.local:8000
+```
 ![](https://github.com/caswebxyz/k8s/blob/main/12.jpg)
 Connection will be in place 
 #Allow Traffic Only Between UtilsPod and The Deployment.
