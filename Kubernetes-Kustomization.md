@@ -41,3 +41,25 @@ spec:
         - containerPort: 80
 ```
 ![](https://github.com/caswebxyz/k8s/blob/main/16.jpg)
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-nginx
+  labels:
+    run: my-nginx
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+    protocol: TCP
+  selector:
+    run: nginx-deployment
+```
+```
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dev
+```
