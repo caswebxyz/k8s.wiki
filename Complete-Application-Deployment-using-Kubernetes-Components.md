@@ -58,7 +58,10 @@ spec:
       targetPort: 27017
 ```
 
-root@ip-10-50-0-101:~# kubectl describe service mongodb-service
+```
+kubectl describe service mongodb-service
+```
+```
 Name:              mongodb-service
 Namespace:         default
 Labels:            <none>
@@ -74,5 +77,5 @@ TargetPort:        27017/TCP
 Endpoints:         100.96.2.3:27017
 Session Affinity:  None
 Events:            <none>
-
+```
 Endpoints: -> Denotes ip of the pod:port number where the application listens to 100.96.2.3:27017
