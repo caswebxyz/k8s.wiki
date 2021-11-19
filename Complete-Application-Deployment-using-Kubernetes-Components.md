@@ -78,4 +78,4 @@ Endpoints:         100.96.2.3:27017
 Session Affinity:  None
 Events:            <none>
 ```
-Endpoints: -> Denotes ip of the pod:port number where the application listens to 100.96.2.3:27017
+Endpoints: -> Denotes ip of the pod:port number where the application inside the pod listening to 100.96.2.3:27017
