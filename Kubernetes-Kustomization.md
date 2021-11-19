@@ -55,11 +55,23 @@ spec:
   - port: 80
     protocol: TCP
   selector:
-    run: nginx-deployment
+    run: nginx
 ```
 ```
 apiVersion: v1
 kind: Namespace
 metadata:
   name: dev
+```
+```
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+metadata:
+  name: arbitrary
+commonLabels:
+  app: nginx
+resources:
+- namespace.yaml
+- deployment.yaml
+- service.yaml
 ```
