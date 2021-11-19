@@ -47,6 +47,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: my-nginx
+  namespace: dev
   labels:
     run: my-nginx
 spec:
