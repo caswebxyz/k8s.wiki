@@ -1,0 +1,39 @@
+https://www.youtube.com/watch?v=ymaWtoZL32I
+
+**Kustomize lets you lets you create an entire Kubernetes application out of individual pieces**
+**without touching the YAML configuration files for the individual component**
+
+Kustomize comes pre bundled with kubectl version 1.14. You can check your version using kubectl version. 
+If version is 1.14 or greater there's no need to take any steps.
+
+Create a kustomize directory & base directories under kustomize
+```
+root@ip-10-50-0-101:~/kustomize# ls -ltr
+total 4
+drwxr-xr-x 2 root root 4096 Nov 19 23:29 base
+```
+Create deployment.yaml
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+  labels:
+    app: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.14.2
+        ports:
+        - containerPort: 80
+```
+![](https://github.com/caswebxyz/k8s/blob/main/16.jpg)
