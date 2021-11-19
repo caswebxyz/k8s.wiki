@@ -12,12 +12,16 @@ root@ip-10-50-0-101:~/kustomize# ls -ltr
 total 4
 drwxr-xr-x 2 root root 4096 Nov 19 23:29 base
 ```
+```
+kubectl create ns dev
+```
 Create deployment.yaml
 ```
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: nginx-deployment
+  namespace: dev
   labels:
     app: nginx
 spec:
