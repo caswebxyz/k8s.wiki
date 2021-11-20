@@ -76,3 +76,7 @@ resources:
 - deployment.yaml
 - service.yaml
 ```
+```
+kustomize# kubens dev
+kubectl get all
+```
