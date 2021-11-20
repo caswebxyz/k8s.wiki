@@ -91,3 +91,12 @@ bases:
 patchesStrategicMerge:
 - replicas-patch.yaml
 ```
+create replicas-patch.yaml
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-deployment
+spec:
+  replicas: 2
+```
