@@ -77,6 +77,17 @@ resources:
 - service.yaml
 ```
 ```
-kustomize# kubens dev
+kubens dev
 kubectl get all
+```
+
+Create one more kustomization file under kustomize folder
+```
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dev
+bases:
+- ./base/
+patchesStrategicMerge:
+- replicas-patch.yaml
 ```
