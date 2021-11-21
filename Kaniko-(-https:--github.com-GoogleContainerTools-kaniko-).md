@@ -17,3 +17,19 @@ kaniko is a tool to build container images from a Dockerfile, inside a container
 kaniko doesn't depend on a Docker daemon and executes each command within a Dockerfile completely in userspace. This enables building container images in environments that can't easily or securely run a Docker daemon, such as a standard Kubernetes cluster.
 
 kaniko is meant to be run as an image: gcr.io/kaniko-project/executor. We do not recommend running the kaniko executor binary in another image, as it might not work.
+
+https://www.jenkins.io/download/thank-you-downloading-windows-installer-stable/
+
+Configure Jenkins by following steps - https://www.jenkins.io/doc/book/installing/windows/
+
+Goto Manage Jenkins -> Click on Manage Plugins -> Available -> search for Kubernetes
+Select all Kubernetes plugins -> install &  restart
+
+Again goto Manage Jenkins -> Manage Nodes and Clouds -> Configure Clouds ( left menu )
+Choose Kubernetes -> At Kubernetes URL -> and fill in below values
+```
+kubectl cluster-info 
+```
+to get CoreDNS value
+![](https://github.com/caswebxyz/k8s/blob/main/17.jpg)
+
