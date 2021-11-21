@@ -1,0 +1,19 @@
+https://www.youtube.com/watch?v=vMlUVDcriww
+
+Go to docker hub - login - goto security and click generate token - name it as - jenkins
+
+_Create namespace as jenkins_
+***
+
+```
+kubectl create namespace jenkins
+```
+```
+kubectl create secret docker-registry docker-credentials --docker-username=srinivaskch --docker-password=dbc96c5d-39e9-4bb5-a188-90fdce42e5b5 --docker-email=srinivaskchv@gmail.com --namespace jenkins
+```
+to create images using dockers is not a good idea, will be using kaniko to build images inside a container of kubernetes cluster using Dockers file.
+kaniko is a tool to build container images from a Dockerfile, inside a container or Kubernetes cluster.
+
+kaniko doesn't depend on a Docker daemon and executes each command within a Dockerfile completely in userspace. This enables building container images in environments that can't easily or securely run a Docker daemon, such as a standard Kubernetes cluster.
+
+kaniko is meant to be run as an image: gcr.io/kaniko-project/executor. We do not recommend running the kaniko executor binary in another image, as it might not work.
