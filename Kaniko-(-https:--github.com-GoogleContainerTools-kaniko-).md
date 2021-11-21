@@ -77,7 +77,7 @@ spec:
         container(name: 'kaniko', shell: '/busybox/sh') {
           sh '''#!/busybox/sh
             echo "FROM jenkins/inbound-agent:latest" > Dockerfile
-            /kaniko/executor --context `pwd` --destination darinpope/hello-kaniko:latest
+            /kaniko/executor --context `pwd` --destination srinivaskch/k8s:latest
           '''
         }
       }
