@@ -33,3 +33,6 @@ kubectl cluster-info
 to get CoreDNS value
 ![](https://github.com/caswebxyz/k8s/blob/main/17.jpg)
 
+Choose websocket option
+Fill in Jenkins URL http://localhost:8080/
+
