@@ -36,3 +36,5 @@ to get CoreDNS value
 Choose websocket option
 Fill in Jenkins URL http://localhost:8080/
 
+Create a New pipeline -> Click on New item
+kube-pipeline -> Click on pipeline
