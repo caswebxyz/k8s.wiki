@@ -102,5 +102,10 @@ Address: 52.200.21.119
 Name:   ste.casweb.xyz
 Address: 34.206.149.253
 ```
+Type the service URL in browser it should say - 404 error - bcz service not create but connected to Ingress controller
+means -> Internet -> Route 53 -> DNS-> Ingress controller = Flow 
+```
+http://sri.casweb.xyz/
+```
 
 
