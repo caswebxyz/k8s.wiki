@@ -55,3 +55,52 @@ Goto hosted Zones , Create 3 Records - sri, ste , avi
 
 ![](https://github.com/caswebxyz/k8s/blob/main/20.jpg)
 ![](https://github.com/caswebxyz/k8s/blob/main/21.jpg)
+
+Do nslookup - it should resolve the values
+```
+nslookup avi.casweb.xyz
+```
+```
+Server:         127.0.0.53
+Address:        127.0.0.53#53
+
+Non-authoritative answer:
+Name:   avi.casweb.xyz
+Address: 35.173.164.18
+Name:   avi.casweb.xyz
+Address: 52.200.21.119
+Name:   avi.casweb.xyz
+Address: 34.206.149.253
+```
+```
+nslookup sri.casweb.xyz
+```
+```
+Server:         127.0.0.53
+Address:        127.0.0.53#53
+
+Non-authoritative answer:
+Name:   sri.casweb.xyz
+Address: 35.173.164.18
+Name:   sri.casweb.xyz
+Address: 52.200.21.119
+Name:   sri.casweb.xyz
+Address: 34.206.149.253
+```
+```
+nslookup ste.casweb.xyz
+```
+```
+Server:         127.0.0.53
+Address:        127.0.0.53#53
+
+Non-authoritative answer:
+Name:   ste.casweb.xyz
+Address: 35.173.164.18
+Name:   ste.casweb.xyz
+Address: 52.200.21.119
+Name:   ste.casweb.xyz
+Address: 34.206.149.253
+```
+
+
