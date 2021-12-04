@@ -23,24 +23,25 @@ check - https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1
 kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.1.0/deploy/static/provider/aws/deploy.yaml
 ```
 ```
-_namespace/ingress-nginx created_
-_serviceaccount/ingress-nginx created_
-_configmap/ingress-nginx-controller created_
-_clusterrole.rbac.authorization.k8s.io/ingress-nginx created_
-_clusterrolebinding.rbac.authorization.k8s.io/ingress-nginx created_
-_role.rbac.authorization.k8s.io/ingress-nginx created_
-_rolebinding.rbac.authorization.k8s.io/ingress-nginx created_
-_service/ingress-nginx-controller-admission created_
-_service/ingress-nginx-controller created_
-_deployment.apps/ingress-nginx-controller created_
-_ingressclass.networking.k8s.io/nginx created_
-_validatingwebhookconfiguration.admissionregistration.k8s.io/ingress-nginx-admission created_
-_serviceaccount/ingress-nginx-admission created_
-_clusterrole.rbac.authorization.k8s.io/ingress-nginx-admission created_
-_clusterrolebinding.rbac.authorization.k8s.io/ingress-nginx-admission created_
-_role.rbac.authorization.k8s.io/ingress-nginx-admission created_
-_rolebinding.rbac.authorization.k8s.io/ingress-nginx-admission created_
-_job.batch/ingress-nginx-admission-create created_
-_job.batch/ingress-nginx-admission-patch created_
+namespace/ingress-nginx created
+serviceaccount/ingress-nginx created
+configmap/ingress-nginx-controller created
+clusterrole.rbac.authorization.k8s.io/ingress-nginx created
+clusterrolebinding.rbac.authorization.k8s.io/ingress-nginx created
+role.rbac.authorization.k8s.io/ingress-nginx created
+rolebinding.rbac.authorization.k8s.io/ingress-nginx created
+service/ingress-nginx-controller-admission created
+service/ingress-nginx-controller created
+deployment.apps/ingress-nginx-controller created
+ingressclass.networking.k8s.io/nginx created
+validatingwebhookconfiguration.admissionregistration.k8s.io/ingress-nginx-admission created
+serviceaccount/ingress-nginx-admission created
+clusterrole.rbac.authorization.k8s.io/ingress-nginx-admission created
+clusterrolebinding.rbac.authorization.k8s.io/ingress-nginx-admission created
+role.rbac.authorization.k8s.io/ingress-nginx-admission created
+rolebinding.rbac.authorization.k8s.io/ingress-nginx-admission created
+job.batch/ingress-nginx-admission-create created
+job.batch/ingress-nginx-admission-patch created
+
 ```
 See if the Ingress pods are created by the above command
