@@ -20,5 +20,26 @@ v1.0.5	1.22, 1.21, 1.20, 1.19	3.14.2	1.19.9†
 check - https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.1.0/deploy/static/provider/aws/deploy.yaml if this URL exist and returns value
 
 ```
-Kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.1.0/deploy/static/provider/aws/deploy.yaml
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.1.0/deploy/static/provider/aws/deploy.yaml
 ```
+_namespace/ingress-nginx created_
+_serviceaccount/ingress-nginx created_
+_configmap/ingress-nginx-controller created_
+_clusterrole.rbac.authorization.k8s.io/ingress-nginx created_
+_clusterrolebinding.rbac.authorization.k8s.io/ingress-nginx created_
+_role.rbac.authorization.k8s.io/ingress-nginx created_
+_rolebinding.rbac.authorization.k8s.io/ingress-nginx created_
+_service/ingress-nginx-controller-admission created_
+_service/ingress-nginx-controller created_
+_deployment.apps/ingress-nginx-controller created_
+_ingressclass.networking.k8s.io/nginx created_
+_validatingwebhookconfiguration.admissionregistration.k8s.io/ingress-nginx-admission created_
+_serviceaccount/ingress-nginx-admission created_
+_clusterrole.rbac.authorization.k8s.io/ingress-nginx-admission created_
+_clusterrolebinding.rbac.authorization.k8s.io/ingress-nginx-admission created_
+_role.rbac.authorization.k8s.io/ingress-nginx-admission created_
+_rolebinding.rbac.authorization.k8s.io/ingress-nginx-admission created_
+_job.batch/ingress-nginx-admission-create created_
+_job.batch/ingress-nginx-admission-patch created_
+
+See if the Ingress pods are created by the above command
