@@ -22,6 +22,7 @@ check - https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1
 ```
 kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.1.0/deploy/static/provider/aws/deploy.yaml
 ```
+```
 _namespace/ingress-nginx created_
 _serviceaccount/ingress-nginx created_
 _configmap/ingress-nginx-controller created_
@@ -41,5 +42,5 @@ _role.rbac.authorization.k8s.io/ingress-nginx-admission created_
 _rolebinding.rbac.authorization.k8s.io/ingress-nginx-admission created_
 _job.batch/ingress-nginx-admission-create created_
 _job.batch/ingress-nginx-admission-patch created_
-
+```
 See if the Ingress pods are created by the above command
