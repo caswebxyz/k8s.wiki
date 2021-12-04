@@ -3,4 +3,4 @@ Load Balancer Service - Issue - more than 50 Load Balancer services not allowed 
 * TLS termination
 * Automatic certificate Rotation using Certmanager & Lets Encrypt
 
-![](https://github.com/caswebxyz/k8s/blob/main/ingress.jpg)
+![](https://github.com/caswebxyz/k8s/blob/main/ingressflow.jpg)
