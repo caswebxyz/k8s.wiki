@@ -44,4 +44,14 @@ job.batch/ingress-nginx-admission-create created
 job.batch/ingress-nginx-admission-patch created
 
 ```
-See if the Ingress pods are created by the above command
+See if the Ingress pods are created by the above command & exec to see if a service is created
+```
+kubectl get svc -A
+```
+![](https://github.com/caswebxyz/k8s/blob/main/18.jpg)
+
+Goto hosted Zones , Create 3 Records - sri, ste , avi
+![](https://github.com/caswebxyz/k8s/blob/main/19.jpg)
+
+![](https://github.com/caswebxyz/k8s/blob/main/20.jpg)
+![](https://github.com/caswebxyz/k8s/blob/main/21.jpg)
