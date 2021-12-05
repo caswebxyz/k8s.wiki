@@ -292,3 +292,12 @@ spec:
             port:
               number: 80
 ```
+```
+kubectl get ingress -A
+```
+```
+NAMESPACE   NAME          CLASS    HOSTS            ADDRESS   PORTS   AGE
+default     avi-ingress   <none>   avi.casweb.xyz             80      95s
+default     sri-ingress   <none>   sri.casweb.xyz             80      7m30s
+default     ste-ingress   <none>   ste.casweb.xyz             80      3m3s
+```
