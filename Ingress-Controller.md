@@ -107,5 +107,70 @@ means -> Internet -> Route 53 -> DNS-> Ingress controller = Flow
 ```
 http://sri.casweb.xyz/
 ```
+```
+kubectl api-resources
+```
+```
+kubectl api-resources | grep -i ingress
+```
+Exec above CMD to get the api version used.
+```
+ingresses                         ing          extensions/v1beta1                     true         Ingress
+ingressclasses                                 networking.k8s.io/v1                   false        IngressClass
+ingresses                         ing          networking.k8s.io/v1                   true         Ingress
 
+```
+```
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: sri
+  name: sri
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: sri
+  template:
+    metadata:
+      labels:
+        app: sri
+    spec:
+      containers:
+      - image: nginx:latest
+        name: sricontainer
 
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: sri
+  name: sri
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: sri
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: sri-ingress
+  annotations:
+    ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+  - host: sri.casweb.xyz
+    http:
+      paths:
+        - path: /
+          backend:
+            serviceName: red
+            servicePort: 80
+```
