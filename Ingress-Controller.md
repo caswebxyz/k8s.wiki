@@ -178,3 +178,117 @@ spec:
             port:
               number: 80
 ```
+```
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: ste
+  name: ste
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ste
+  template:
+    metadata:
+      labels:
+        app: ste
+    spec:
+      containers:
+      - image: gcr.io/google_samples/gb-redis-follower:v2
+        name: stecontainer
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: ste
+  name: ste
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: ste
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ste-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+  - host: ste.casweb.xyz
+  - http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: ste
+            port:
+              number: 80
+```
+```
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: avi
+  name: avi
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: avi
+  template:
+    metadata:
+      labels:
+        app: avi
+    spec:
+      containers:
+      - image: gcr.io/google_samples/gb-frontend:v5
+        name: avicontainer
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: avi
+  name: avi
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: avi
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: avi-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  rules:
+  - host: avi.casweb.xyz
+  - http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: avi
+            port:
+              number: 80
+```
