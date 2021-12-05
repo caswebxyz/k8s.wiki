@@ -165,12 +165,13 @@ metadata:
   name: sri-ingress
   annotations:
     nginx.ingress.kubernetes.io/rewrite-target: /
+    kubernetes.io/ingress.class: "nginx"
 spec:
   rules:
   - host: sri.casweb.xyz
   - http:
       paths:
-      - path: /
+      - path: /sri
         pathType: Prefix
         backend:
           service:
@@ -222,12 +223,13 @@ metadata:
   name: ste-ingress
   annotations:
     nginx.ingress.kubernetes.io/rewrite-target: /
+    kubernetes.io/ingress.class: "nginx"
 spec:
   rules:
   - host: ste.casweb.xyz
   - http:
       paths:
-      - path: /
+      - path: /ste
         pathType: Prefix
         backend:
           service:
@@ -279,12 +281,13 @@ metadata:
   name: avi-ingress
   annotations:
     nginx.ingress.kubernetes.io/rewrite-target: /
+    kubernetes.io/ingress.class: "nginx"
 spec:
   rules:
   - host: avi.casweb.xyz
   - http:
       paths:
-      - path: /
+      - path: /avi
         pathType: Prefix
         backend:
           service:
