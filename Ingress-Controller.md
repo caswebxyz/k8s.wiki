@@ -121,8 +121,6 @@ ingresses                         ing          networking.k8s.io/v1             
 
 ```
 ```
----
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
