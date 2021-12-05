@@ -122,6 +122,7 @@ ingresses                         ing          networking.k8s.io/v1             
 ```
 ```
 ---
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -163,14 +164,17 @@ kind: Ingress
 metadata:
   name: sri-ingress
   annotations:
-    ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/rewrite-target: /
 spec:
   rules:
   - host: sri.casweb.xyz
-    http:
+  - http:
       paths:
-        - path: /
-          backend:
-            serviceName: red
-            servicePort: 80
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: sri
+            port:
+              number: 80
 ```
