@@ -169,7 +169,7 @@ spec:
   - host: sri.casweb.xyz
   - http:
       paths:
-      - path: /sri
+      - path: /
         pathType: Prefix
         backend:
           service:
@@ -227,7 +227,7 @@ spec:
   - host: ste.casweb.xyz
   - http:
       paths:
-      - path: /ste
+      - path: /
         pathType: Prefix
         backend:
           service:
@@ -285,7 +285,7 @@ spec:
   - host: avi.casweb.xyz
   - http:
       paths:
-      - path: /avi
+      - path: /
         pathType: Prefix
         backend:
           service:
