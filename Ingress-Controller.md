@@ -298,9 +298,11 @@ spec:
 ```
 kubectl get ingress -A
 ```
+We should be seeing Address values - otherwise it is a error
 ```
-NAMESPACE   NAME          CLASS    HOSTS            ADDRESS   PORTS   AGE
-default     avi-ingress   <none>   avi.casweb.xyz             80      95s
-default     sri-ingress   <none>   sri.casweb.xyz             80      7m30s
-default     ste-ingress   <none>   ste.casweb.xyz             80      3m3s
+NAMESPACE   NAME          CLASS    HOSTS            ADDRESS                                                                         PORTS   AGE
+default     avi-ingress   <none>   avi.casweb.xyz   ad9f31ea34e1f4aeba455df0a6463bb9-ba06a5511f5da2d4.elb.us-east-1.amazonaws.com   80      7m5s
+default     sri-ingress   <none>   sri.casweb.xyz   ad9f31ea34e1f4aeba455df0a6463bb9-ba06a5511f5da2d4.elb.us-east-1.amazonaws.com   80      12s
+default     ste-ingress   <none>   ste.casweb.xyz   ad9f31ea34e1f4aeba455df0a6463bb9-ba06a5511f5da2d4.elb.us-east-1.amazonaws.com   80      2m19s
+
 ```
