@@ -16,3 +16,12 @@ We will go through mainly
 * Roles & Cluster Roles
 * Role Binding & Cluster Role Binding
 * Service accounts
+
+```
+kubectl create ns dev
+```
+namespace/dev created
+```
+kubectl create ns prod
+```
+namespace/prod created
