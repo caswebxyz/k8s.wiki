@@ -17,11 +17,13 @@ We will go through mainly
 * Role Binding & Cluster Role Binding
 * Service accounts
 
+**Create 2 namespaces - Dev and Prod**
 ```
 kubectl create ns dev
 ```
-namespace/dev created
+
 ```
 kubectl create ns prod
 ```
-namespace/prod created
+Next Step to get Key and cert from AWS S3 Bucket -> PKI public key infrastructure
+![](https://github.com/caswebxyz/k8s/blob/main/pki_issued_ca_crt_download.JPG)
