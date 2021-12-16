@@ -61,3 +61,12 @@ holding files that a content-manager container fetches while a webserver contain
 ```
 cd /etc/myemptydir
 ```
+**hostPath**
+
+A hostPath volume mounts a file or directory from the host node's filesystem into your Pod. This is not something that most Pods will need, but it offers a powerful escape hatch for some applications.
+
+For example, some uses for a hostPath are:
+
+running a container that needs access to Docker internals; use a hostPath of /var/lib/docker
+running cAdvisor in a container; use a hostPath of /sys
+allowing a Pod to specify whether a given hostPath should exist prior to the Pod running, whether it should be created, and what it should exist as
