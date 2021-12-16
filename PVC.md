@@ -54,3 +54,10 @@ Some uses for an emptyDir are:
 scratch space, such as for a disk-based merge sort
 checkpointing a long computation for recovery from crashes
 holding files that a content-manager container fetches while a webserver container serves the data
+
+```
+ kubectl exec -it nginx-deployment-56848d5788-xqj4t -c utils -- /bin/sh
+```
+```
+cd /etc/myemptydir
+```
