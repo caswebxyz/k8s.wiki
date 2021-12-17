@@ -191,4 +191,16 @@ spec:
 ![](https://github.com/caswebxyz/k8s/blob/main/EBS4.jpg)
 ![](https://github.com/caswebxyz/k8s/blob/main/EBS5.jpg)
 ![](https://github.com/caswebxyz/k8s/blob/main/EBS6.jpg)
- 
+
+EBS is a persistent block storage with a defined size (It is however possible to change it later). 
+It is fully configurable and could be the most performant solution of Amazon. 
+The major drawback is that it can be only mounted to one EC2 instance. 
+This also means that it can't be shared between multiple pods.
+https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+https://blog.abyssale.com/shared-storage-volume-on-amazon/
+Mapping a RAW Disk
+   a. EBS Volume is available in only one AZ.
+   b. Developers need knowledge on AWS to create vol or vol-id.
+   c. No data protection in case of AZ Failure.
+   d. Since EBS is also not shared between the EC2 VM, multiple PODs       cannot      
+      write at the same time.
