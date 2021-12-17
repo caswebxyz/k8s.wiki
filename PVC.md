@@ -136,3 +136,59 @@ spec:
 volumeid - new EBS volume create in zone 1a and attaching to node in 1a only = this is one of the main constraint with attaching EBS volume
 ![](https://github.com/caswebxyz/k8s/blob/main/EB2.jpg)
 ![](https://github.com/caswebxyz/k8s/blob/main/EBS3.jpg)
+
+```
+ kubectl exec -it test-ebs -- /bin/sh
+ ```
+```
+mongo
+```
+mongo to enter to mongo shell
+```
+ use sriniclass
+```
+Data actually resided into EBS store which is created
+Now delete pod and see if data exist in mongo
+```
+kubectl delete pod test-ebs
+```
+Execute deployment file mounted to same folder
+```
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo-deployment
+  labels:
+    app: mongodb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mongodb
+      name: mongodb
+  template:
+    metadata:
+      labels:
+        app: mongodb
+        name: mongodb
+    spec:
+      containers:
+        - image: mongo
+          name: mongodb
+          imagePullPolicy: Always
+          volumeMounts:
+            - name: mongodb-data
+              mountPath: /data/db
+      volumes:
+        - name: mongodb-data
+          awsElasticBlockStore:
+            volumeID: vol-0a6304848fb5148df
+            fsType: ext4
+      nodeSelector:
+        kubernetes.io/hostname: ip-172-20-33-140.ec2.internal
+```
+![](https://github.com/caswebxyz/k8s/blob/main/EBS4.jpg)
+![](https://github.com/caswebxyz/k8s/blob/main/EBS5.jpg)
+![](https://github.com/caswebxyz/k8s/blob/main/EBS6.jpg)
+ 
