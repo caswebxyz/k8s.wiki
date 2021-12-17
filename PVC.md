@@ -71,11 +71,27 @@ running a container that needs access to Docker internals; use a hostPath of /va
 running cAdvisor in a container; use a hostPath of /sys
 allowing a Pod to specify whether a given hostPath should exist prior to the Pod running, whether it should be created, and what it should exist as
 
-Login to Nodes and create a file
-root@ip-172-20-33-140:/home/ubuntu# cat > /tmp/file2
-Echo File2 hospath testing
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: srini-pod
+spec:
+  restartPolicy: Never
+  containers:
+    - image: busybox
+      name: mybusybox
+      command: ['sh','-c','echo Srinivas@MIS training on HostPath!!! > /srini/k8hostpath.txt && sleep 3600']
+      volumeMounts:
+        - mountPath: /srini
+          name: test-volume
+  volumes:
+    - name: test-volume
+      hostPath:
+        # directory location on host
+        path: /var/k8s
 
-ubuntu@ip-172-20-70-240:~$ echo "Hello Testing Hostpath" > /tmp/file1
+```
 
 ![](https://github.com/caswebxyz/k8s/blob/main/hospath_cont.jpg)
 ![](https://github.com/caswebxyz/k8s/blob/main/hospath_node.jpg)
