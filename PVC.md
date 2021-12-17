@@ -96,6 +96,20 @@ spec:
 ![](https://github.com/caswebxyz/k8s/blob/main/hospath_cont.jpg)
 ![](https://github.com/caswebxyz/k8s/blob/main/hospath_node.jpg)
 
+MOUNTING RAW EBS DISK TO POD WITHOUT PV & PVC:
+1.Create a EBS Volume in the AZ where u want to deploy the POD.
+2. Add Tag to the EBS VOlume as below.
+    Tag Name: KubernetesCluster Value=<YourClusterName>
+    Eg: EBS Tags => KubernetesCluster: trainingk8s.xyz
+https://stackoverflow.com/questions/47278433/need-help-on-volume-mount-issue-with-kubernetes
+3. Use below manifest for POD & Deployment and make sure you change the hostname under the node selector as per your cluster.
+4. If you get below error when you perform kubectl describe pod, reboot the node once.
+ 
+
+![](https://github.com/caswebxyz/k8s/blob/main/EBS1.jpg)
+
+
+
 ```
 apiVersion: v1
 kind: Pod
@@ -120,4 +134,5 @@ spec:
     kubernetes.io/hostname: ip-172-20-33-140.ec2.internal
 ```
 volumeid - new EBS volume create in zone 1a and attaching to node in 1a only = this is one of the main constraint with attaching EBS volume
-
+![](https://github.com/caswebxyz/k8s/blob/main/EB2.jpg)
+![](https://github.com/caswebxyz/k8s/blob/main/EBS3.jpg)
