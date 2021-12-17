@@ -96,9 +96,9 @@ spec:
 ![](https://github.com/caswebxyz/k8s/blob/main/hospath_cont.jpg)
 ![](https://github.com/caswebxyz/k8s/blob/main/hospath_node.jpg)
 
-1. MOUNTING RAW EBS DISK TO POD WITHOUT PV & PVC:
-2. Create a EBS Volume in the AZ where u want to deploy the POD.
-Add Tag to the EBS VOlume as below.
+### MOUNTING RAW EBS DISK TO POD WITHOUT PV & PVC:
+1. Create a EBS Volume in the AZ where u want to deploy the POD.
+2. Add Tag to the EBS VOlume as below.
 ```Tag Name: KubernetesCluster Value=<YourClusterName>```
 ```Eg: EBS Tags => KubernetesCluster: casweb.xyz```
 https://stackoverflow.com/questions/47278433/need-help-on-volume-mount-issue-with-kubernetes
