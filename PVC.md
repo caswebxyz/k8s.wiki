@@ -95,3 +95,29 @@ spec:
 
 ![](https://github.com/caswebxyz/k8s/blob/main/hospath_cont.jpg)
 ![](https://github.com/caswebxyz/k8s/blob/main/hospath_node.jpg)
+
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-ebs
+  labels:
+    name: raw-volume-testing
+spec:
+  containers:
+    - image: mongo
+      name: mongodb
+      imagePullPolicy: Always
+      volumeMounts:
+        - name: mongodb-data
+          mountPath: /data/db
+  volumes:
+    - name: mongodb-data
+      awsElasticBlockStore:
+        volumeID: vol-0a6304848fb5148df
+        fsType: ext4
+  nodeSelector:
+    kubernetes.io/hostname: ip-172-20-33-140.ec2.internal
+```
+volumeid - new EBS volume create in zone 1a and attaching to node in 1a only = this is one of the main constraint with attaching EBS volume
+
