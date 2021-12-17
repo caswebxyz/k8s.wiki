@@ -78,4 +78,4 @@ Echo File2 hospath testing
 ubuntu@ip-172-20-70-240:~$ echo "Hello Testing Hostpath" > /tmp/file1
 
 ![](https://github.com/caswebxyz/k8s/blob/main/hospath_cont.jpg)
-![](https://github.com/caswebxyz/k8s/blob/main/hospath_host.jpg)
+![](https://github.com/caswebxyz/k8s/blob/main/hospath_node.jpg)
