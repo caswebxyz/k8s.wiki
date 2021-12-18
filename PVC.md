@@ -317,3 +317,5 @@ spec:
     volumeID: vol-05f6abccc2c6f643e
     fsType: ext4
 ```
+![](https://github.com/caswebxyz/k8s/blob/main/PV3.jpg)
+![](https://github.com/caswebxyz/k8s/blob/main/PV4.jpg)
