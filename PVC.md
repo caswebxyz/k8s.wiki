@@ -1,9 +1,10 @@
 ```
 kops create cluster --name=casweb.xyz --state=s3://casweb.xyz --zones=us-east-1a,us-east-1b,us-east-1c  --node-count=2 --node-size=t2.micro --master-size=t2.small --master-volume-size 20 --node-volume-size 10 --dns-zone=casweb.xyz --yes
 ```
-Storage
-PV PVC
-EBS RAW
+### emptyDir()
+
+emptyDir are volumes that get created empty when a Pod is created.
+While a Pod is running its emptyDir exists. If a container in a Pod crashes the emptyDir content is unaffected. Deleting a Pod deletes all its emptyDirs.There are several ways a Pod can be deleted. Accidental and deliberate. All result in immediate emptyDir deletion. emptyDir are meant for temporary working disk space.
 
 ```
 apiVersion: apps/v1
@@ -39,8 +40,7 @@ spec:
         - name: myemptydirlogs
           emptyDir: {}
 ```
-emptyDir are volumes that get created empty when a Pod is created.
-While a Pod is running its emptyDir exists. If a container in a Pod crashes the emptyDir content is unaffected. Deleting a Pod deletes all its emptyDirs.There are several ways a Pod can be deleted. Accidental and deliberate. All result in immediate emptyDir deletion. emptyDir are meant for temporary working disk space.
+
 
 **emptyDir**
 
@@ -61,7 +61,7 @@ holding files that a content-manager container fetches while a webserver contain
 ```
 cd /etc/myemptydir
 ```
-**hostPath**
+### **hostPath**
 
 A hostPath volume mounts a file or directory from the host node's filesystem into your Pod. This is not something that most Pods will need, but it offers a powerful escape hatch for some applications.
 
