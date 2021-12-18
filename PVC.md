@@ -225,3 +225,5 @@ The access modes are:
 * Bound -- the volume is bound to a claim
 * Released -- the claim has been deleted, but the resource is not yet reclaimed by the cluster
 * Failed -- the volume has failed its automatic reclamation
+
+![](https://github.com/caswebxyz/k8s/blob/main/PV2.jpg)
