@@ -383,3 +383,7 @@ spec:
     requests:
       storage: 5Gi
 ```
+```
+ kubectl get pv
+```
+![](https://github.com/caswebxyz/k8s/blob/main/PV5.jpg)
