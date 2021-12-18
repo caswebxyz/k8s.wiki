@@ -392,6 +392,9 @@ spec:
 
 ![](https://github.com/caswebxyz/k8s/blob/main/PV6.jpg)
 ```
+kubectl exec -it mongo-deployment-656cb76b5d-qlx4w -- /bin/sh
 ```
-
+```
+df -h
+```
 ![](https://github.com/caswebxyz/k8s/blob/main/PV7.jpg)
