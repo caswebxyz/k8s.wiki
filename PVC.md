@@ -389,3 +389,5 @@ spec:
  kubectl get pv
 ```
 ![](https://github.com/caswebxyz/k8s/blob/main/PV5.jpg)
+
+![](https://github.com/caswebxyz/k8s/blob/main/PV6.jpg)
