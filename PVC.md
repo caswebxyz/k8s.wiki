@@ -210,16 +210,18 @@ to Over come above problem - need to go for PV and PVC
 1. Create 5 Volumes as shown below
 ![](https://github.com/caswebxyz/k8s/blob/main/PV1.jpg)
 
-PV & PVC:
-●	RWO - ReadWriteOnce
-●	ROX - ReadOnlyMany
-●	RWX - ReadWriteMany
+### PV & PVC:
+* RWO - ReadWriteOnce
+* ROX - ReadOnlyMany
+* RWX - ReadWriteMany
+
 The access modes are:
-●	ReadWriteOnce -- the volume can be mounted as read-write by a single node(AWS EBS)
-●	ReadOnlyMany -- the volume can be mounted read-only by many nodes
-●	ReadWriteMany -- the volume can be mounted as read-write by many nodes( AWS EFS)
-A volume will be in one of the following phases:
-●	Available -- a free resource that is not yet bound to a claim
-●	Bound -- the volume is bound to a claim
-●	Released -- the claim has been deleted, but the resource is not yet reclaimed by the cluster
-●	Failed -- the volume has failed its automatic reclamation
+* ReadWriteOnce -- the volume can be mounted as read-write by a single node(AWS EBS)
+* ReadOnlyMany -- the volume can be mounted read-only by many nodes
+* ReadWriteMany -- the volume can be mounted as read-write by many nodes( AWS EFS)
+
+> A volume will be in one of the following phases:
+* Available -- a free resource that is not yet bound to a claim
+* Bound -- the volume is bound to a claim
+* Released -- the claim has been deleted, but the resource is not yet reclaimed by the cluster
+* Failed -- the volume has failed its automatic reclamation
