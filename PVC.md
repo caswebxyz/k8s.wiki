@@ -398,3 +398,14 @@ kubectl exec -it mongo-deployment-656cb76b5d-qlx4w -- /bin/sh
 df -h
 ```
 ![](https://github.com/caswebxyz/k8s/blob/main/PV7.jpg)
+
+To View all the storage classes
+```
+kubectl get storageclasses.storage.k8s.io
+```
+```
+NAME                      PROVISIONER             RECLAIMPOLICY   VOLUMEBINDINGMODE      ALLOWVOLUMEEXPANSION   AGE
+default                   kubernetes.io/aws-ebs   Delete          Immediate              false                  53m
+gp2                       kubernetes.io/aws-ebs   Delete          Immediate              false                  53m
+kops-ssd-1-17 (default)   kubernetes.io/aws-ebs   Delete          WaitForFirstConsumer   true                   53m
+```
