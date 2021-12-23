@@ -104,9 +104,9 @@ spec:
 > `Eg: EBS Tags => KubernetesCluster: casweb.xyz`
 
 https://stackoverflow.com/questions/47278433/need-help-on-volume-mount-issue-with-kubernetes
-3. Use below manifest for POD & Deployment and make sure you change the hostname under the node selector as per your cluster.
-4. If you get below error when you perform kubectl describe pod, reboot the node once.
- 
+
+> 3. Use below manifest for POD & Deployment and make sure you change the hostname under the node selector as per your cluster.
+> 4. If you get below error when you perform kubectl describe pod, reboot the node once.
 
 ![](https://github.com/caswebxyz/k8s/blob/main/EBS1.jpg)
 
