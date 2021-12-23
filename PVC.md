@@ -97,8 +97,8 @@ spec:
 ![](https://github.com/caswebxyz/k8s/blob/main/hospath_node.jpg)
 
 ### MOUNTING RAW EBS DISK TO POD WITHOUT PV & PVC:
-1. Create a EBS Volume in the AZ where u want to deploy the POD.
-2. Add Tag to the EBS VOlume as below.
+> 1. Create a EBS Volume in the AZ where u want to deploy the POD.``
+> 2. Add Tag to the EBS VOlume as below.``
 
 > `Tag Name: KubernetesCluster Value=<YourClusterName>`
 > `Eg: EBS Tags => KubernetesCluster: casweb.xyz`
