@@ -24,6 +24,7 @@ kubectl run nginx001 --image=srinivaskch/rollingupdate:v1
 kubectl expose pod nginx001 --port=8000 --target-port=80 --type=NodePort
 ```
 `kubectl get pods -o wide`
+`Allow all Traffic to Nodes thru AWS Security groups`
 
 ![](https://github.com/caswebxyz/k8s/blob/main/podv.PNG)
 
