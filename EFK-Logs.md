@@ -200,7 +200,7 @@ spec:
       volumes:
         - name: pv-volume
           nfs:
-            server: fs-0f4bb6707348c692d.efs.us-east-1.amazonaws.com
+            server: fs-0328bc95029cbb2ea.efs.us-east-1.amazonaws.com
             path: /
 ```
 `deployment.apps/efs-provisioner created`
