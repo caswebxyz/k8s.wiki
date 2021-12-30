@@ -318,3 +318,6 @@ spec:
 
 ```
 
+`service/elasticsearch unchanged`
+`statefulset.apps/es-cluster configured`
+
