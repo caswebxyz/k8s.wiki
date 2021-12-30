@@ -36,7 +36,7 @@ Problem Statement is -: Now delete the pod, we will loose all the logs `kubectl 
 _Now the intention here is to save all these logs to centralized location permanently_
  
 `Create a EFS file system`
-![](https://github.com/caswebxyz/k8s/blob/main/EFS1.PNG)
+![](https://github.com/caswebxyz/k8s/blob/main/EFK.PNG)
 Use below URL for LAB:
 https://medium.com/@chris_linguine/how-to-monitor-distributed-logs-in-kubernetes-with-the-efk-stack-1218a565ce0c
 
