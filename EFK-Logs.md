@@ -31,6 +31,8 @@ kubectl expose pod nginx001 --port=8000 --target-port=80 --type=NodePort
  kubectl logs nginx001 -f
 
 ```
+Problem Statement is -: Now delete the pod, we will loose all the logs `kubectl delete pod nginx001`
+
 _Now the intention here is to save all these logs to centralized location permanently_
  
 `Create a EFS file system`
