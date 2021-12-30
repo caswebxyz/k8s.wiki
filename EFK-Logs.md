@@ -9,6 +9,24 @@ K - Kibana
 
 Deploying Prometheus Monitoring and Grafana.
 
+TO validate cluster initially - create a pod & expose - check if it is success
+
+```
+kubectl get nodes -o wide
+```
+```
+kubectl get svc
+```
+```
+kubectl run nginx001 --image=srinivaskch/rollingupdate:v1
+```
+```
+kubectl expose pod nginx001 --port=8000 --target-port=80 --type=NodePort
+```
+`kubectl get pods -o wide`
+
+![](https://github.com/caswebxyz/k8s/blob/main/podv.PNG)
+
 Create a EFS file system
 ![](https://github.com/caswebxyz/k8s/blob/main/EFS1.PNG)
 Use below URL for LAB:
