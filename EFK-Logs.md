@@ -27,8 +27,13 @@ kubectl expose pod nginx001 --port=8000 --target-port=80 --type=NodePort
 `Allow all Traffic to Nodes thru AWS Security groups`
 
 ![](https://github.com/caswebxyz/k8s/blob/main/podv.PNG)
+```
+ kubectl logs nginx001 -f
 
-Create a EFS file system
+```
+_Now the intention here is to save all these logs to centralized location permanently_
+ 
+`Create a EFS file system`
 ![](https://github.com/caswebxyz/k8s/blob/main/EFS1.PNG)
 Use below URL for LAB:
 https://medium.com/@chris_linguine/how-to-monitor-distributed-logs-in-kubernetes-with-the-efk-stack-1218a565ce0c
