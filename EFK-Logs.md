@@ -135,7 +135,10 @@ metadata:
 `serviceaccount/efs-provisioner created`
 
 
+![](https://github.com/caswebxyz/k8s/blob/main/efk_roles.PNG)
+![](https://github.com/caswebxyz/k8s/blob/main/efk_roles2.PNG)
 
+```
 apiVersion: v1
 kind: ConfigMap
 metadata:
