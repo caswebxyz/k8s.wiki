@@ -93,7 +93,7 @@ roleRef:
   name: efs-provisioner-runner
   apiGroup: rbac.authorization.k8s.io
 ```
-``clusterrolebinding.rbac.authorization.k8s.io/run-efs-provisioner created
+`clusterrolebinding.rbac.authorization.k8s.io/run-efs-provisioner created`
 
 ```
 kind: Role
@@ -144,7 +144,7 @@ kind: ConfigMap
 metadata:
   name: efs-provisioner
 data:
-  file.system.id: fs-0f4bb6707348c692d
+  file.system.id: fs-0733ab757ef5490f4
   aws.region: us-east-1
   provisioner.name: example.com/aws-efs
   dns.name: ""
@@ -200,7 +200,7 @@ spec:
       volumes:
         - name: pv-volume
           nfs:
-            server: fs-0328bc95029cbb2ea.efs.us-east-1.amazonaws.com
+            server: fs-0733ab757ef5490f4.efs.us-east-1.amazonaws.com
             path: /
 ```
 `deployment.apps/efs-provisioner created`
