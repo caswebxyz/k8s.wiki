@@ -218,6 +218,13 @@ provisioner: example.com/aws-efs
 kubectl get pods
 ```
 ```
+kind: StorageClass
+apiVersion: storage.k8s.io/v1
+metadata:
+  name: aws-efs
+provisioner: example.com/aws-efs
+```
+```
 kubectl create namespace kube-logging
 ```
 ```
