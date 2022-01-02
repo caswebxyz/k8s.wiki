@@ -66,3 +66,13 @@ kubectl get nodes -o wide
 ```
 ![](https://github.com/caswebxyz/k8s/blob/main/m4.PNG)
 ![](https://github.com/caswebxyz/k8s/blob/main/W1.PNG)
+
+Do this step if you are setting EFK stack
+```
+sudo apt update
+sudo apt install nfs-kernel-server
+sudo apt update
+sudo apt install nfs-common
+sudo systemctl restart nfs-kernel-server
+
+```
