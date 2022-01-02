@@ -150,6 +150,7 @@ data:
   dns.name: ""
 ```
 `Change the filesystem to id you created ..configmap/efs-provisioner created`
+_`Go to KubeADM page if cluster is setup on premises - and install nfs-common package`_
 
 ```
 kind: Deployment
