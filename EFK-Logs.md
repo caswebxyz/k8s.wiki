@@ -337,3 +337,8 @@ spec:
 
 `statefulset.apps/es-cluster configured`
 
+Make Sure elasticsearch is up and running, if not need to resolve errors
+```
+kubectl get pods -n kube-logging
+```
+![](https://github.com/caswebxyz/k8s/blob/main/elasticsearch.PNG)
