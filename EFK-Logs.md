@@ -519,3 +519,26 @@ spec:
 ```
 
 ![](https://github.com/caswebxyz/k8s/blob/main/fluentD.PNG)
+
+Now create a Pod and Service - see logs were captured
+```
+kubectl create deploy srininginx01 --image=nginx --replicas=3
+```
+```
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: srininginx01
+  name: srininginx01
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: "nlb"
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: srininginx01
+  type: LoadBalancer
+```
