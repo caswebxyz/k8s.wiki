@@ -1,6 +1,17 @@
 ```
 kops create cluster --name=casweb.xyz --state=s3://casweb.xyz --zones=us-east-1a,us-east-1b,us-east-1c  --node-count=2 --node-size=t2.micro --master-size=t2.small --master-volume-size 20 --node-volume-size 10 --dns-zone=casweb.xyz --yes
 ```
+Install Java on all the 3 machines
+```
+sudo apt install openjdk-8-jdk openjdk-8-jre
+```
+```
+cat >> /etc/environment <<EOL
+JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+JRE_HOME=/usr/lib/jvm/java-8-openjdk-amd64/jre
+EOL
+```
+
 Centralized logs with EFK
 
 E - Elastic Search
@@ -390,3 +401,16 @@ spec:
         ports:
         - containerPort: 5601
 ```
+```
+ku get pods -n kube-logging
+```
+
+
+Verify Kibana service & pod is up and running
+```
+kubectl get pods -n kube-logging
+ku get svc -n kube-logging
+```
+Access Service through browser and see if Kibana page comes up 
+![](https://github.com/caswebxyz/k8s/blob/main/kibana1.PNG)
+![](https://github.com/caswebxyz/k8s/blob/main/kibana2.PNG)
