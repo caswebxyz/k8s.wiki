@@ -16,6 +16,8 @@ sudo apt-get install -y kubelet kubeadm kubectl
 ```
 cat > /etc/docker/daemon.json
 ```
+
+
 ```
 {
 "exec-opts": ["native.cgroupdriver=systemd"]
@@ -57,3 +59,10 @@ sudo apt-get install -y kubelet kubeadm kubectl
 ```
 kubeadm join 172.31.87.216:6443 --token dfwt46.pleij9rzo4n8ejid --discovery-token-ca-cert-hash sha256:6b65d78e1cc9c4422d3df225ae77e99b31f5f51d982459e527ef7e79076781be
 ```
+`AGAIN ON THE MASTER NODE`
+
+```
+kubectl get nodes -o wide
+```
+![](https://github.com/caswebxyz/k8s/blob/main/m4.PNG)
+![](https://github.com/caswebxyz/k8s/blob/main/W1.PNG)
