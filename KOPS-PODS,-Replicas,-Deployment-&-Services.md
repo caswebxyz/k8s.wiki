@@ -76,3 +76,19 @@ spec:
       port: 80
       targetPort: 80
 ```
+
+Verify the Loadbalancer is created at AWS and KOPS
+
+```
+kubectl get pods
+```
+```
+kubectl get svc
+```
+![](https://github.com/caswebxyz/k8s/blob/main/s4.PNG)
+![](https://github.com/caswebxyz/k8s/blob/main/s5.PNG)
+![](https://github.com/caswebxyz/k8s/blob/main/s6.PNG)
+
+Now access using EXTERNAL-IP at browser, should be able to see nginx index page
+![](https://github.com/caswebxyz/k8s/blob/main/s7.PNG)
+![](https://github.com/caswebxyz/k8s/blob/main/s7.PNG)
