@@ -2,6 +2,8 @@ Welcome to the k8s wiki!
 
 Create a KOPS Cluster ( prerequisites install kops and kubectl tools )
 
+TO Create NLB service go over below Link
+https://www.poeticoding.com/create-a-high-availability-kubernetes-cluster-on-aws-with-kops/
 ```
 kops create cluster --name=casweb.xyz --state=s3://casweb.xyz --zones=us-east-1a,us-east-1b,us-east-1c  --node-count=2 --node-size=t2.micro --master-size=t2.small --master-volume-size 20 --node-volume-size 10 --dns-zone=casweb.xyz --yes
 ```
