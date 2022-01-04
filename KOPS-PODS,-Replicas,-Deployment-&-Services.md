@@ -91,4 +91,3 @@ kubectl get svc
 
 Now access using EXTERNAL-IP at browser, should be able to see nginx index page
 ![](https://github.com/caswebxyz/k8s/blob/main/s7.PNG)
-![](https://github.com/caswebxyz/k8s/blob/main/s7.PNG)
