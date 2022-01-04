@@ -91,3 +91,52 @@ kubectl get svc
 
 Now access using EXTERNAL-IP at browser, should be able to see nginx index page
 ![](https://github.com/caswebxyz/k8s/blob/main/s7.PNG)
+
+Create a Replicaset
+```
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: frontend
+  labels:
+    app: guestbook
+    tier: frontend
+spec:
+  # modify replicas according to your case
+  replicas: 3
+  selector:
+    matchLabels:
+      tier: frontend
+  template:
+    metadata:
+      labels:
+        tier: frontend
+    spec:
+      containers:
+      - name: php-redis
+        image: gcr.io/google_samples/gb-frontend:v3
+```
+Create a deployment
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: nginxdeploy01
+  name: nginxdeploy01
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginxdeploy01
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: nginxdeploy01
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+```
