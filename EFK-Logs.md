@@ -155,7 +155,7 @@ kind: ConfigMap
 metadata:
   name: efs-provisioner
 data:
-  file.system.id: fs-0c3c6032327f6086a
+  file.system.id: fs-0fb738751326fd813
   aws.region: us-east-1
   provisioner.name: example.com/aws-efs
   dns.name: ""
@@ -212,7 +212,7 @@ spec:
       volumes:
         - name: pv-volume
           nfs:
-            server: fs-0c3c6032327f6086a.efs.us-east-1.amazonaws.com
+            server: fs-0fb738751326fd813.efs.us-east-1.amazonaws.com
             path: /
 ```
 `deployment.apps/efs-provisioner created`
