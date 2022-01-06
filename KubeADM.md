@@ -14,6 +14,10 @@ sudo apt-get install -y kubelet kubeadm kubectl
 ![](https://github.com/caswebxyz/k8s/blob/main/1.PNG)
 ![](https://github.com/caswebxyz/k8s/blob/main/2.PNG)
 ```
+kubeadm init --pod-network-cidr 192.168.0.0/16 --kubernetes-version v1.23.1
+
+```
+```
 cat > /etc/docker/daemon.json
 ```
 
@@ -31,6 +35,11 @@ cat > /etc/docker/daemon.json
 ![](https://github.com/caswebxyz/k8s/blob/main/6443.PNG)
 ```
 curl https://docs.projectcalico.org/manifests/calico.yaml -O
+```
+```
+mkdir -p $HOME/.kube
+sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 ```
 kubectl apply -f calico.yaml
