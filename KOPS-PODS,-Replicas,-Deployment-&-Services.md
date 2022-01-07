@@ -140,3 +140,62 @@ spec:
       - image: nginx
         name: nginx
 ```
+
+Cluster IP
+```
+Cluster-IP Service
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    run: nginx
+  name: nginx
+spec:
+  ports:
+  - port: 8000 #This is the port the service listens.
+    protocol: TCP
+    targetPort: 80  #Application Port Running on the container.
+  selector:
+    run: testpod1
+```
+
+LoadBalancer - Creates an Azure/AWS/GCP load balancer resource, configures an external IP address, and connects the requested pods to the load balancer backend pool. To allow customers' traffic to reach the application, load balancing rules are created on the desired ports.
+
+```
+#Below code will deploy aws classic LB with K8s version v1.18.12
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    run: deploy01
+  name: deploy01
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    run: deploy01
+  type: LoadBalancer
+
+```
+NLB
+```
+Below code will deploy aws Network LB with K8s version v1.18.12
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    run: deploy01
+  name: awsnlb-deploy01
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-type: nlb
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    run: deploy01
+  type: LoadBalancer
+```
