@@ -42,13 +42,14 @@ kubeadm join 172.31.95.127:6443 --token j76nv0.duz93ulyslmfjous --discovery-toke
 curl https://docs.projectcalico.org/manifests/calico.yaml -O
 ```
 ```
+kubectl apply -f calico.yaml
+```
+```
 mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
-```
-kubectl apply -f calico.yaml
-```
+
 ![](https://github.com/caswebxyz/k8s/blob/main/m1.PNG)
 ![](https://github.com/caswebxyz/k8s/blob/main/m2.PNG)
 
