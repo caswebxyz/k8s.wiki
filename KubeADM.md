@@ -13,10 +13,7 @@ sudo apt-get install -y kubelet kubeadm kubectl
 ```
 ![](https://github.com/caswebxyz/k8s/blob/main/1.PNG)
 ![](https://github.com/caswebxyz/k8s/blob/main/2.PNG)
-```
-kubeadm init --pod-network-cidr 192.168.0.0/16 --kubernetes-version v1.23.1
 
-```
 ```
 cat > /etc/docker/daemon.json
 ```
@@ -26,6 +23,14 @@ cat > /etc/docker/daemon.json
 {
 "exec-opts": ["native.cgroupdriver=systemd"]
 }
+```
+```
+kubeadm init --pod-network-cidr 192.168.0.0/16 --kubernetes-version v1.23.1
+
+```
+```
+kubeadm join 172.31.95.127:6443 --token j76nv0.duz93ulyslmfjous --discovery-token-ca-cert-hash sha256:50e0d355a80231f0860e84d915ee3a4b9443f8814d393feb47432b7865a750f6
+
 ```
 ```
  systemctl daemon-reload
