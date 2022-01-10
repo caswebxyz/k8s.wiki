@@ -18,9 +18,11 @@ wget https://github.com/ahmetb/kubectx/releases/download/v0.9.4/kubens_v0.9.4_li
 tar xzvf kubectx_v0.9.4_linux_x86_64.tar.gz
 
 tar xzvf kubens_v0.9.4_linux_x86_64.tar.gz
+```
 
-Now Install Jenkins
+`Now Install Jenkins`
 
+```
 curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io.key | sudo tee \
   /usr/share/keyrings/jenkins-keyring.asc > /dev/null
 
