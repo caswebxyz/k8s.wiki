@@ -35,3 +35,9 @@ wget https://github.com/kubernetes/kops/releases/download/v1.22.3/kops-linux-amd
 ```
 chmod 777 kops
 ```
+```
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+```
+```
+chmod 777 kubectl
+```
