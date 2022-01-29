@@ -15,3 +15,23 @@ KUBECTL - used for deploying and Managing the Kubernetes operations
 ![](https://github.com/caswebxyz/k8s/blob/main/A3.png)
 ![](https://github.com/caswebxyz/k8s/blob/main/A4.png)
 ![](https://github.com/caswebxyz/k8s/blob/main/A5.png)
+
+```
+ubuntu@ip-172-31-31-186:~$ sudo su -
+root@ip-172-31-31-186:~#
+```
+```
+apt update && apt install -y unzip jq
+```
+```
+cd /usr/local/bin
+```
+```
+wget https://github.com/kubernetes/kops/releases/download/v1.22.3/kops-linux-amd64
+```
+```
+ mv kops-linux-amd64 kops
+```
+```
+chmod 777 kops
+```
