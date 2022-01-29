@@ -9,3 +9,9 @@ KUBECTL - used for deploying and Managing the Kubernetes operations
 4. Buy a domain in godaddy Rs 150
 5. Generate SSH keypair
 6. Use KOPS to Deploy a cluster with 1 master and 2 Nodes
+
+![](https://github.com/caswebxyz/k8s/blob/main/A1.png)
+![](https://github.com/caswebxyz/k8s/blob/main/A2.png)
+![](https://github.com/caswebxyz/k8s/blob/main/A3.png)
+![](https://github.com/caswebxyz/k8s/blob/main/A4.png)
+![](https://github.com/caswebxyz/k8s/blob/main/A5.png)
