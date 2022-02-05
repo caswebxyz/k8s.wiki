@@ -5,3 +5,5 @@ kops create cluster --name=casweb.xyz --state=s3://caswebxyz --zones=us-east-1a,
 ```
 
 ConfigMap is an object in Kubernetes used to data stored in Key Value format. 
+Mainly used to separate out the configurations inform of ENV variables from PODS or Deployments or other configurations - to make container image portable
+Also easy to manage or maintain - changes
