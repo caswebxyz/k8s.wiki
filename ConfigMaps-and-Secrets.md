@@ -30,7 +30,7 @@ metadata:
 spec:
   containers:
     - name: test-container
-      image: k8s.gcr.io/busybox
+      image: busybox
       command: [ "/bin/sh", "-c", "env" ]
       env:
         - name: NAME_ENV
