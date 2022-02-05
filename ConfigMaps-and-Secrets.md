@@ -17,3 +17,25 @@ data:
   name: srinivas
   surname: c
 ```
+```
+kubectl get configmap myconfigmap -o yaml
+```
+https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/
+
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: myconfigmap-pod
+spec:
+  containers:
+    - name: test-container
+      image: k8s.gcr.io/busybox
+      command: [ "/bin/sh", "-c", "env" ]
+      env:
+        - name: NAME_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: myconfigmap
+              key: name
+```
