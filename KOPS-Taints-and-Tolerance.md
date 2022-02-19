@@ -60,3 +60,52 @@ spec:
       nodeSelector:
         performance: high
 ```
+![](https://github.com/caswebxyz/k8s/blob/main/l2.png)
+
+2 PODS on 112 and other on 2nd performance=high server --174
+
+
+https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
+
+```
+kubectl taint node ip-172-20-101-253.ec2.internal env=temple:NoSchedule
+kubectl taint node ip-172-20-41-174.ec2.internal env=factory:NoSchedule
+kubectl taint node ip-172-20-87-112.ec2.internal env=madhuloka:NoSchedule
+```
+Taints and Tolerations
+Node affinity is a property of Pods that attracts them to a set of nodes (either as a preference or a hard requirement). Taints are the opposite -- they allow a node to repel a set of pods.
+
+Tolerations are applied to pods, and allow (but do not require) the pods to schedule onto nodes with matching taints.
+
+Taints and tolerations work together to ensure that pods are not scheduled onto inappropriate nodes. One or more taints are applied to a node; this marks that the node should not accept any pods that do not tolerate the taints.
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: toltemple
+  name: toltemple
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: toltemple
+  template:
+    metadata:
+      labels:
+        app: toltemple
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+      tolerations:
+         - key: "env"
+           operator: "Equal"
+           value: "temple"
+           effect: "NoSchedule"
+```
+
+```
+kubectl create deploy deploy008 --image=nginx
+```
