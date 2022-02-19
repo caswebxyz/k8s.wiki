@@ -111,3 +111,29 @@ kubectl create deploy deploy008 --image=nginx
 ```
 ![](https://github.com/caswebxyz/k8s/blob/main/l3.png)
 ![](https://github.com/caswebxyz/k8s/blob/main/l4.png)
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: noscheduleex
+  name: noscheduleex
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: noscheduleex
+  template:
+    metadata:
+      labels:
+        app: tolnotnoscheduleextemple
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+      tolerations:
+         - key: "env"
+           operator: "Exists"
+           effect: "NoSchedule"
+```
