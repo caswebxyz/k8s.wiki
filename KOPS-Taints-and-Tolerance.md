@@ -109,3 +109,5 @@ spec:
 ```
 kubectl create deploy deploy008 --image=nginx
 ```
+![](https://github.com/caswebxyz/k8s/blob/main/l3.png)
+![](https://github.com/caswebxyz/k8s/blob/main/l4.png)
