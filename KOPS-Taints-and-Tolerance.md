@@ -142,6 +142,13 @@ kubectl taint node ip-172-20-101-253.ec2.internal env=temple:NoSchedule-
 kubectl taint node ip-172-20-41-174.ec2.internal env=factory:NoSchedule-
 kubectl taint node ip-172-20-87-112.ec2.internal env=madhuloka:NoSchedule-
 ```
+
+```
+kubectl taint node ip-172-20-101-253.ec2.internal env=temple:NoExecute
+kubectl taint node ip-172-20-41-174.ec2.internal env=factory:NoExecute
+kubectl taint node ip-172-20-87-112.ec2.internal env=madhuloka:NoExecute
+```
+
 ```
 kubectl taint node ip-172-20-101-253.ec2.internal env=temple:NoExecute-
 kubectl taint node ip-172-20-41-174.ec2.internal env=factory:NoExecute-
