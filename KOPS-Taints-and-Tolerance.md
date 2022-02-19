@@ -12,7 +12,7 @@ kops update cluster --name casweb.xyz  --yes
 
 ```
 ```
-kubectl get no
+kubectl get nodes
 ```
 
 ip-172-20-101-253.ec2.internal
@@ -32,3 +32,31 @@ kubectl label node ip-172-20-41-174.ec2.internal performance=high
 kubectl label node ip-172-20-87-112.ec2.internal performance=high
 ```
 ![](https://github.com/caswebxyz/k8s/blob/main/l1.png)
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: testlabelhigh
+  name: testlabelhigh
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: testlabelhigh
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: testlabelhigh
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+        resources: {}
+      nodeSelector:
+        performance: high
+```
