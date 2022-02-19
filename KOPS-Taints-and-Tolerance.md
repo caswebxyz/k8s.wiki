@@ -8,5 +8,27 @@ kops edit ig nodes-us-east-1c
 Change Max and Min values to 1
 
 ```
-kops update cluster --name casweb.xyz
+kops update cluster --name casweb.xyz  --yes
+
 ```
+```
+kubectl get no
+```
+
+ip-172-20-101-253.ec2.internal
+ip-172-20-41-174.ec2.internal 
+ip-172-20-87-112.ec2.internal 
+
+```
+kubectl describe node ip-172-20-101-253.ec2.internal
+```
+Now want to attach labels as
+performance=low ( for one server ) & for other 2 - performance as high
+performance=high
+
+```
+kubectl label node ip-172-20-101-253.ec2.internal performance=low
+kubectl label node ip-172-20-41-174.ec2.internal performance=high
+kubectl label node ip-172-20-87-112.ec2.internal performance=high
+```
+![](https://github.com/caswebxyz/k8s/blob/main/l1.png)
