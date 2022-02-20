@@ -262,3 +262,38 @@ kubectl label node ip-172-20-117-210.ec2.internal performance=high
 kubectl label node ip-172-20-82-198.ec2.internal performance=high
 kubectl label node ip-172-20-40-175.ec2.internal performance=high
 ```
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-server
+spec:
+  selector:
+    matchLabels:
+      cloud: aws
+  replicas: 3
+  template:
+    metadata:
+      labels:
+        cloud: aws
+        performance: high
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: performance
+                operator: In
+                values:
+                - high
+            topologyKey: "topology.kubernetes.io/zone"
+      containers:
+      - name: web-app
+        image: nginx:1.16-alpine
+```
+
+![](https://github.com/caswebxyz/k8s/blob/main/l11.png)
+
+1. when replicas=3 , all pods scheduled on 3 diff nodes which is expected for Antiaffinity
+2. When replicas count increased to = 8 , all the new pods went to pending because they cannot be arranged on diff nodes.
