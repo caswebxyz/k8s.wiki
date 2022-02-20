@@ -297,3 +297,36 @@ spec:
 
 1. when replicas=3 , all pods scheduled on 3 diff nodes which is expected for Antiaffinity
 2. When replicas count increased to = 8 , all the new pods went to pending because they cannot be arranged on diff nodes.
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-server
+spec:
+  selector:
+    matchLabels:
+      cloud: aws
+  replicas: 3
+  template:
+    metadata:
+      labels:
+        cloud: aws
+        performance: high
+    spec:
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: performance
+                operator: In
+                values:
+                - high
+            topologyKey: "topology.kubernetes.io/zone"
+      containers:
+      - name: web-app
+        image: nginx:1.16-alpine
+```
+
+![](https://github.com/caswebxyz/k8s/blob/main/l12.png)
