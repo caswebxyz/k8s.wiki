@@ -170,7 +170,7 @@ metadata:
     run: preferred-soft
   name: preferred-soft
 spec:
-  replicas: 8
+  replicas: 2
   selector:
     matchLabels:
       run: preferred-soft
@@ -193,3 +193,7 @@ spec:
       - image: nginx
         name: deploy01
 ```
+
+As per below S/S - most of the pods go to 198 server but few also went to other server which as expected. when replicas given as 8
+
+![](https://github.com/caswebxyz/k8s/blob/main/l7.png)
