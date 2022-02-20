@@ -193,7 +193,13 @@ spec:
       - image: nginx
         name: deploy01
 ```
+When replicas=2 both of the pods created at 198 server
+![](https://github.com/caswebxyz/k8s/blob/main/l8.png)
 
+Now increase the pod count and verify whether all goes to same 198 server. Preffered here means not compulsory
+```
+kubectl scale deploy preferred-soft --replicas=8
+```
 As per below S/S - most of the pods go to 198 server but few also went to other server which as expected. when replicas given as 8
 
 ![](https://github.com/caswebxyz/k8s/blob/main/l7.png)
