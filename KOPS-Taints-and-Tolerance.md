@@ -196,7 +196,7 @@ spec:
 When replicas=2 both of the pods created at 198 server
 ![](https://github.com/caswebxyz/k8s/blob/main/l8.png)
 
-Now increase the pod count and verify whether all goes to same 198 server. Preffered here means not compulsory
+Now increase the pod count and verify whether all goes to same 198 server. Preferred here means not compulsory
 ```
 kubectl scale deploy preferred-soft --replicas=8
 ```
@@ -251,3 +251,14 @@ Now add label to another instance to move 2 pending to running
 kubectl label node ip-172-20-117-210.ec2.internal environment=preprod
 ```
 ![](https://github.com/caswebxyz/k8s/blob/main/l10.png)
+
+```
+kubectl label node ip-172-20-117-210.ec2.internal environment-
+kubectl label node ip-172-20-82-198.ec2.internal environment-
+kubectl label node ip-172-20-40-175.ec2.internal environment-
+```
+```
+kubectl label node ip-172-20-117-210.ec2.internal performance=high
+kubectl label node ip-172-20-82-198.ec2.internal performance=high
+kubectl label node ip-172-20-40-175.ec2.internal performance=high
+```
