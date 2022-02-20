@@ -154,3 +154,42 @@ kubectl taint node ip-172-20-101-253.ec2.internal env=temple:NoExecute-
 kubectl taint node ip-172-20-41-174.ec2.internal env=factory:NoExecute-
 kubectl taint node ip-172-20-87-112.ec2.internal env=madhuloka:NoExecute-
 ```
+
+New Servers created, so again labels to be added
+
+```
+kubectl label node ip-172-20-40-166.ec2.internal
+kubectl label node ip-172-20-117-210.ec2.internal
+kubectl label node ip-172-20-82-198.ec2.internal environment=preprod
+```
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    run: preferred-soft
+  name: preferred-soft
+spec:
+  replicas: 8
+  selector:
+    matchLabels:
+      run: preferred-soft
+  template:
+    metadata:
+      labels:
+        run: preferred-soft
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 1
+            preference:
+              matchExpressions:
+              - key: environment
+                operator: In
+                values:
+                - preprod
+      containers:
+      - image: nginx
+        name: deploy01
+```
