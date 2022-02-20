@@ -203,3 +203,51 @@ kubectl scale deploy preferred-soft --replicas=8
 As per below S/S - most of the pods go to 198 server but few also went to other server which as expected. when replicas given as 8
 
 ![](https://github.com/caswebxyz/k8s/blob/main/l7.png)
+
+Learning: preferredDuringSchedulingIgnoredDuringExecution means max try to deploy on 198 server as the label added to kubectl label node ip-172-20-82-198.ec2.internal environment=preprod... if not pods can be created on another... so not COMPULSORY To be created on 198 server
+
+If needed to make Compulsory - use option - requiredDuringSchedulingIgnoredDuringExecution
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    run: required-hard
+  name: required-hard
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      run: required-hard
+  template:
+    metadata:
+      labels:
+        run: required-hard
+    spec:
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: environment
+                operator: In
+                values:
+                - preprod
+      containers:
+      - image: nginx
+        name: required-hard
+```
+![](https://github.com/caswebxyz/k8s/blob/main/l9.png)
+```
+kubectl scale deploy required-hard --replicas=8
+```
+When Replicas=2 both pods created on 198 = satisfying required clause making mandatory
+
+When it scaled to 8 = 6 created on 198 but 2 went to pending state bcz it is overloaded 
+
+Now add label to another instance to move 2 pending to running
+```
+kubectl label node ip-172-20-117-210.ec2.internal environment=preprod
+```
+![](https://github.com/caswebxyz/k8s/blob/main/l10.png)
